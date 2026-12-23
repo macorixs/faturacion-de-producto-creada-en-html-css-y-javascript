@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Factura de venta</title>
+<style>
+body {
+    font-family: Arial;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 15px;
+}
+input, button {
+    padding: 10px;
+    margin: 4px 0;
+    box-sizing: border-box;
+}
+input { width: 100%; }
+button {
+    cursor: pointer;
+    background: #1769aa;
+    color: white;
+    border: 0;
+}
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+.total {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: right;
+}
+</style>
+</head>
+<body>
+
+<h2>Factura de venta</h2>
+
+<input id="producto" placeholder="Nombre del producto">
+
+<input id="precio" type="number"
+       min="0.01" step="0.01"
+       placeholder="Precio de venta">
+
+<input id="cantidad" type="number"
+       min="1" step="1" value="1"
+       placeholder="Cantidad">
+
+<button onclick="agregarProducto()">
+    Agregar a la factura
+</button>
+
+<table>
+<thead>
+<tr>
+    <th>Producto</th>
+    <th>Precio</th>
+    <th>Cantidad</th>
+    <th>Importe</th>
+</tr>
+</thead>
+<tbody id="detalle"></tbody>
+</table>
+
+<p class="total">
+    Total: RD$ <span id="total">0.00</span>
+</p>
+
+<script>
+let total = 0;
+
+function agregarProducto() {
+    const nombre =
+        document.getElementById("producto").value.trim();
+
+    const precioTexto =
+        document.getElementById("precio").value;
+
+    const cantidadTexto =
+        document.getElementById("cantidad").value;
+
+    const precio = Number(precioTexto);
+    const cantidad = Number(cantidadTexto);
+
+    if (
+        nombre === "" ||
+        precioTexto === "" ||
+        cantidadTexto === "" ||
+        !Number.isFinite(precio) ||
+        !Number.isSafeInteger(cantidad) ||
+        precio <= 0 ||
+        cantidad <= 0
+    ) {
+        alert("Introduce un producto, un precio y una cantidad válidos.");
+        return;
+    }
+
+    const importe = precio * cantidad;
+    total += importe;
+
+    const fila = document.createElement("tr");
+
+    [nombre, precio.toFixed(2),
+     String(cantidad), importe.toFixed(2)]
+    .forEach(texto => {
+        const celda = document.createElement("td");
+        celda.textContent = texto;
+        fila.appendChild(celda);
+    });
+
+    document.getElementById("detalle").appendChild(fila);
+
+    document.getElementById("total").textContent =
+        total.toFixed(2);
+
+    document.getElementById("producto").value = "";
+    document.getElementById("precio").value = "";
+    document.getElementById("cantidad").value = "1";
+    document.getElementById("producto").focus();
+}
+</script>
+
+</body>
+</html>
